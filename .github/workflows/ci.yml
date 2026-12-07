@@ -2,7 +2,7 @@
 name: run VoxBox checks
 
 env:
-  VOXBOX: 'ghcr.io/voxpupuli/voxbox:8'
+  VOXBOX: 'ghcr.io/voxpupuli/voxbox'
 
 # yamllint disable-line rule:truthy
 on:
