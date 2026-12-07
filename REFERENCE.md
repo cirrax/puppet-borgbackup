@@ -147,7 +147,6 @@ The following parameters are available in the `borgbackup::git` class:
 Data type: `Array`
 
 the packages to ensure
-defautls to ['git','gnupg']
 
 Default value: `['git','gnupg']`
 
@@ -168,7 +167,6 @@ Default value: `{}`
 Data type: `String`
 
 gpg directory to store pgp keys.
-defaults to "${borgbackup::configdir}/.gnupg"
 
 Default value: `"${borgbackup::configdir}/.gnupg"`
 
@@ -201,7 +199,6 @@ Data type: `String`
 
 directory to clone or create the git repo for
 keys and passphrases.
-defaults to "${borgbackup::configdir}/git"
 
 Default value: `"${borgbackup::configdir}/git"`
 
@@ -210,9 +207,8 @@ Default value: `"${borgbackup::configdir}/git"`
 Data type: `String`
 
 String to be used as git author for commits.
-defaults to 'borgbackup <root@${::fqdn}>'
 
-Default value: `'borgbackup <root@${::fqdn}>'`
+Default value: `"borgbackup <root@${facts['networking']['fqdn']}>"`
 
 ### <a name="borgbackup--install"></a>`borgbackup::install`
 
@@ -930,4 +926,3 @@ lists the contents of the nodes borg repository
 Data type: `Optional[String]`
 
 The name of the repository if not set, $::fqdn is used
-
