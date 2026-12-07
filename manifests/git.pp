@@ -4,7 +4,6 @@
 #
 # @param packages
 #   the packages to ensure
-#   defautls to ['git','gnupg']
 # @param gpg_keys
 #   Hash of gpg public keys to use for the encryption of 
 #   password and keyfile.
@@ -13,7 +12,6 @@
 #   defaults to {}
 # @param gpg_home
 #   gpg directory to store pgp keys.
-#   defaults to "${borgbackup::configdir}/.gnupg"
 # @param gitrepo
 #   if set to a remote url, an existing git repo will be cloned and
 #   commits will be pushed there. This gives the oportunity to have
@@ -28,10 +26,8 @@
 # @param git_home
 #   directory to clone or create the git repo for
 #   keys and passphrases.
-#   defaults to "${borgbackup::configdir}/git"
 # @param git_author
 #   String to be used as git author for commits.
-#   defaults to 'borgbackup <root@${::fqdn}>'
 # 
 class borgbackup::git (
   Array               $packages       = ['git','gnupg'],
@@ -40,7 +36,7 @@ class borgbackup::git (
   Optional[String[1]] $gitrepo        = undef,
   Optional[String[1]] $gitrepo_sshkey = undef,
   String              $git_home       = "${borgbackup::configdir}/git",
-  String              $git_author     = 'borgbackup <root@${::fqdn}>',  # lint:ignore:single_quote_string_with_variables
+  String              $git_author     = "borgbackup <root@${facts['networking']['fqdn']}>",
 ) inherits borgbackup {
   Package[$packages] -> Exec["create gpg private key for ${facts['networking']['fqdn']}"]
   Package[$packages] -> Exec['setup git repo']
