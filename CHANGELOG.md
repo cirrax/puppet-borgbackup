@@ -1,7 +1,14 @@
 # Changelog cirrax-borgbackup
 
 
-## Version: 1.8.3 (10 August 2026)
+## Version: 1.8.4 (8 December 2026)
+* Merge pull request #11 from cirrax/dev_cirrax ([42fd51e](https://github.com/cirrax/puppet-borgbackup/commit/42fd51e70b5e92274999454bc71751120dcd7533))
+* update metadata ([6dbc547](https://github.com/cirrax/puppet-borgbackup/commit/6dbc5478617017a27ca032be183a58272cd9a616))
+* github action: use latest voxbox instead of version 8 ([1c83aa6](https://github.com/cirrax/puppet-borgbackup/commit/1c83aa6aaff0feb13b08027a128f250a0e715a61))
+* fix git commit author ([1c8dc6f](https://github.com/cirrax/puppet-borgbackup/commit/1c8dc6fa4e7f616f5a021a188dfdba69c3539680))
+
+## Version: v1.8.3 (10 August 2026)
+* Release v1.8.3 ([100e1cf](https://github.com/cirrax/puppet-borgbackup/commit/100e1cf6f82441c61e97dbf066b2feed31f49dbd))
 * Merge branch 'dev_cirrax' ([42ec8c2](https://github.com/cirrax/puppet-borgbackup/commit/42ec8c25a8d7ceef61797e3b351c632624ee73a4))
 * replace * with -, no interpretation on echo ([2494211](https://github.com/cirrax/puppet-borgbackup/commit/24942114842216e279f4dbca0d8a54ff8cec8dac))
 
